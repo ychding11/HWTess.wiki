@@ -9,3 +9,6 @@ Welcome to the HWTess wiki!
   - How is Shader Object created in case of different graphic lib such as D3D11, OGL? 
   - How are those Shaders combined to form a complete pipe ?
   - Is there any special constraints on writing shader file ?
+
+### My Analysis
+- [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]() Handles all D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
