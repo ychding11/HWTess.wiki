@@ -9,6 +9,12 @@ Welcome to the HWTess wiki!
   - How is Shader Object created in case of different graphic lib such as D3D11, OGL? 
   - How are those Shaders combined to form a complete pipe ?
   - Is there any special constraints on writing shader file ?
-
+### Custom Shader in UE4 
+- *CustomExpression0()* function in shader code is paired with custom node in Material Editor.
+  - write your own code for function *CustomExpression0*.
+  - return type, parameter can be controlled by UI, function name is in a fixed pattern.
+  - Maybe useful for PP Material.
+  - Resources can be accessed by Custom Node is limited.
+- [custom-shaders-tutorial](https://www.raywenderlich.com/57-unreal-engine-4-custom-shaders-tutorial)
 ### My Analysis
-- [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]() Handles all D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
+- [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]() Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
