@@ -1,6 +1,6 @@
 Welcome to the HWTess wiki!
 
-## This is misc and will be removed late
+## UE4 Learning (This will be removed late)
 ### Add a global shader into UE4 and use console variable to test
 - choose file to edit[\Engine\Source\Runtime\Renderer\Private\DeferredShadingRenderer.cpp]()
 - [Reference page for UE4.20](http://rcaloca.blogspot.com/2018/01/adding-global-shaders-to-ue4-v20.html)
@@ -20,3 +20,4 @@ Welcome to the HWTess wiki!
 - [custom-shaders-tutorial](https://www.raywenderlich.com/57-unreal-engine-4-custom-shaders-tutorial)
 ### My Analysis
 - [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]() Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
+- 
