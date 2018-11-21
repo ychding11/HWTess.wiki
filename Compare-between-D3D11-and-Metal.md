@@ -10,7 +10,9 @@
 - MTLHeap and MTLDevice all can newBufferWithLength: what is different ?
 - MTLResourceOptions is much like Memory Usage in D3D11
 ## Texture
-
+- MTLRenderPassDescriptor
+  - what role does this structure play ?
+  - create render command encoder object from commandBuffer by renderCommandEncoderWithDescriptor
 - MTLFunctionConstantValues
   - control function a dynamic way. CPU manipulates GPU resources.
 - Command Buffer
