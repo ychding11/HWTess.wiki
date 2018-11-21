@@ -11,6 +11,10 @@
 - MTLResourceOptions is much like Memory Usage in D3D11
 ## Texture
 
+- MTLFunctionConstantValues
+  - control function a dynamic way. CPU manipulates GPU resources.
+- Command Buffer
+  - addCompletedHandler, block to be called when this command buffer has completed execution.
 ---
 # Render Pipe Control
 ## Resources view Bind
