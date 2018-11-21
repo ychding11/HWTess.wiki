@@ -7,12 +7,15 @@
 ## Shader Program
 ## Rasterizer Mode, Blend Mode, DepthStencil Mode
 ## Vertex Buffer, Index Buffer, constant buffer
+- MTLHeap and MTLDevice all can newBufferWithLength: what is different ?
+- MTLResourceOptions is much like Memory Usage in D3D11
 ## Texture
 
 ---
 # Render Pipe Control
 ## Resources view Bind
-
+- MTLDepthStencilDescriptor
+  - create MTLDepthStencilState object from device by newDepthStencilStateWithDescriptor
 - MTLVertexDescriptor
 - MTLRenderPipelineDescriptor 
   - almost all render pipe states are included
