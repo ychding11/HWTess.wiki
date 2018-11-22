@@ -22,6 +22,12 @@
   - It is **NOT** present in D3D11.
   - What role does it play in rendering process control?
   - It is used to create "Render Command Encoder" from commandBuffer by renderCommandEncoderWithDescriptor
+- Render Command Encoder
+  - Contains an implicit "ClearColor" command.
+  - Set "Render Pipe State"
+  - Set Buffers and Update buffers for Vertex and Fragment
+    - Those "buffer updates" in D3D11 requires "map" and "unmap".
+  - Set Textures 
 - MTLFunctionConstantValues
   - control function a dynamic way. CPU manipulates GPU resources.
 - Command Buffer
