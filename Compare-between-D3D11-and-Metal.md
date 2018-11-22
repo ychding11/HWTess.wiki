@@ -54,6 +54,8 @@
   - Set Buffers and Update buffers for Vertex and Fragment
     - Those "buffer updates" in D3D11 requires "map" and "unmap".
   - Set Textures 
+  - Render Command Encoder is 1:1 to A Render Pass. There is no a Metal class or protocol to describe Render Pass. It is more a concepts than others in Rendering.
+- https://developer.apple.com/documentation/metal/advanced_command_setup/basic_indirect_command_buffers
 - MTLFunctionConstantValues
   - control function a dynamic way. CPU manipulates GPU resources.
 - Command Buffer
