@@ -12,7 +12,8 @@
 
 ## Vertex Buffer, Index Buffer, constant buffer
 - MTLHeap and MTLDevice all have newBufferWithLength interface
-  - what is different ?
+  - what is difference between them ?
+  - MTLHeap is much like D3D11Buffer in D3D11 accessible by both GPU and CPU depending on memory usage.
   - MTLResourceOptions is like Memory Usage in D3D11
 ## Texture
 
