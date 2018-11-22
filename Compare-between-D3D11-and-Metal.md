@@ -9,6 +9,13 @@
   - MTLBuffer used to reduce GPU overhead.
   - It combines Buffers textures and samplers into one CPU API call
   - There is no such things in D3D11.
+- MTLBuffer, storing **unformatted** data accessible to the GPU
+  - Create buffer frome device with **new storage**, **reuse storage**, **copy data to new storage**. It is more powerful than those in D3D11.
+  - Create Texture sharing Buffer data.
+  - immutable and mutable
+- MTLTexture, storing formatted image data accessible to the GPU. Following is good comments in metal code.    
+> Each image in a texture is a 1D, 2D, 2DMultisample, or 3D image. The texture contains one or more images arranged in a mipmap stack. If there are multiple mipmap stacks, each one is referred to as a slice of the texture. 1D, 2D, 2DMultisample, and 3D textures have a single slice. In 1DArray and 2DArray textures, every slice is an array element. A Cube texture always has 6 slices, one for each face. In a CubeArray texture, each set of six slices is one element in the array.    
+  - Create with a MTLTextureDescriptor. Create with new storage,
 ## Input Layout vs  MTLVertexDescriptor
 ## Shader Program
 
@@ -21,7 +28,7 @@
     - MTLHeap is used to allocate Buffers and Textures. So It focused on block memory management.
   - MTLHeap is much like D3D11Buffer accessible by both GPU and CPU depending on memory usage.
   - MTLResourceOptions is like Memory Usage in D3D11
-## Texture
+
 
 
 - MTLRenderPassDescriptor
