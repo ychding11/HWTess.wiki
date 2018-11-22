@@ -39,7 +39,7 @@
 - MTLVertexDescriptor
 - MTLRenderPipelineDescriptor 
   - Almost all render pipe states are included
-    - vertex shader and fragment shader, source code or binary ?
+    - Vertex shader and Fragment shader, source code or binary ?
       - It is different from D3D11. 
       - D3D11 first compiles source code into byte code, then generates different shader objects from byte code.
       - D3D11 binds different shader objects to Device Context dynamically at run time.
