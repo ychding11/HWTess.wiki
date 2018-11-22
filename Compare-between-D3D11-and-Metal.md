@@ -5,6 +5,10 @@
 # Resource Management
 - Metal explicitly divides GPU job into three categories: Render, Compute, Copy.
   -  It is more fit for Modern GPU arch.
+- Argument Buffer
+  - MTLBuffer used to reduce GPU overhead.
+  - It combines Buffers textures and samplers into one CPU API call
+  - There is no such things in D3D11.
 ## Input Layout vs  MTLVertexDescriptor
 ## Shader Program
 
