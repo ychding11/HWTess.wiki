@@ -7,12 +7,16 @@
   -  It is more fit for Modern GPU arch.
 ## Input Layout vs  MTLVertexDescriptor
 ## Shader Program
+
 ## Rasterizer Mode, Blend Mode, DepthStencil Mode
+
 ## Vertex Buffer, Index Buffer, constant buffer
 - MTLHeap and MTLDevice all have newBufferWithLength interface
   - what is different ?
   - MTLResourceOptions is like Memory Usage in D3D11
 ## Texture
+
+
 - MTLRenderPassDescriptor
   - It is **NOT** present in D3D11.
   - What role does it play in rendering process control?
@@ -35,6 +39,9 @@
 - MTLRenderPipelineDescriptor 
   - Almost all render pipe states are included
     - vertex shader and fragment shader, source code or binary ?
+      - It is different from D3D11. 
+      - D3D11 first compiles source code into byte code, then generates different shader objects from byte code.
+      - D3D11 binds different shader objects to Device Context dynamically at run time.
     - vertex layout description, rasterizer sample count
     - color attachment description array, 
     - depth format are stencil format
