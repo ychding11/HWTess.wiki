@@ -3,20 +3,29 @@
 <!--
 
 # Resource Management
+- Metal explicitly divides GPU job into three categories: Render, Compute, Copy.
+  -  It is more fit for Modern GPU arch.
 ## Input Layout vs  MTLVertexDescriptor
 ## Shader Program
 ## Rasterizer Mode, Blend Mode, DepthStencil Mode
 ## Vertex Buffer, Index Buffer, constant buffer
-- MTLHeap and MTLDevice all can newBufferWithLength: what is different ?
-- MTLResourceOptions is much like Memory Usage in D3D11
+- MTLHeap and MTLDevice all have newBufferWithLength interface
+  - what is different ?
+  - MTLResourceOptions is like Memory Usage in D3D11
 ## Texture
 - MTLRenderPassDescriptor
-  - what role does this structure play ?
-  - create render command encoder object from commandBuffer by renderCommandEncoderWithDescriptor
+  - It is **NOT** present in D3D11.
+  - What role does it play in rendering process control?
+  - It is used to create "Render Command Encoder" from commandBuffer by renderCommandEncoderWithDescriptor
 - MTLFunctionConstantValues
   - control function a dynamic way. CPU manipulates GPU resources.
 - Command Buffer
-  - addCompletedHandler, block to be called when this command buffer has completed execution.
+  - It packs "GPU Commands" explicitly by a "Command Encoder"
+  - Each thread can have its own "Command Buffer" and operates on it.
+  - It has a addCompletedHandler interface to add call back function when command buffer completed execution.
+- Command Queue
+  - It is much like DeviceContext in D3D11.
+  - It is thread safe which is much fit for multi-threading environment.
 ---
 # Render Pipe Control
 ## Resources view Bind
@@ -24,16 +33,17 @@
   - create MTLDepthStencilState object from device by newDepthStencilStateWithDescriptor
 - MTLVertexDescriptor
 - MTLRenderPipelineDescriptor 
-  - almost all render pipe states are included
-    - including vertex shader and fragment shader.
-    - including vertex layout description, rasterizer sample count
-    - including color attachment description array, 
-    - depth format are stencil format are separated ?
-    - tessellation stage related settings.
+  - Almost all render pipe states are included
+    - vertex shader and fragment shader, source code or binary ?
+    - vertex layout description, rasterizer sample count
+    - color attachment description array, 
+    - depth format are stencil format
+      - D3D11 use Resource View to set format.
+    - Tessellation stage related settings.
     - MTLPipelineBufferDescriptorArray, what is this ?
-    - how about shaders in tessellation and geometry stage ?
-  - create a MTLRenderPipelineState object from device by calling *newRenderPipelineStateWithDescriptor*
-    - is this to create a GPU representation from the description ? 
+    - How about shaders in tessellation and geometry stage ?
+  - It is used to create MTLRenderPipelineState object from device by calling *newRenderPipelineStateWithDescriptor*
+    - Is MTLRenderPipelineState to create a GPU representation from the description ? 
 # Interact with window system
 
 -->
