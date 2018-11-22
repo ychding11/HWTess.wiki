@@ -16,6 +16,13 @@
 - MTLTexture, storing formatted image data accessible to the GPU. Following is good comments in metal code.    
 > Each image in a texture is a 1D, 2D, 2DMultisample, or 3D image. The texture contains one or more images arranged in a mipmap stack. If there are multiple mipmap stacks, each one is referred to as a slice of the texture. 1D, 2D, 2DMultisample, and 3D textures have a single slice. In 1DArray and 2DArray textures, every slice is an array element. A Cube texture always has 6 slices, one for each face. In a CubeArray texture, each set of six slices is one element in the array.    
   - Create with a MTLTextureDescriptor. Create with new storage,
+  - MTLTexture has a MTLBuffer object inside.
+  - Buffer shared across address space.
+  - Framebuffer only texture, Textures obtained from CAMetalDrawables.
+  - Create new MTLTexture Object sharing storage with different pixel format.
+  - Read and Write operation for MTLTexture, **are map and unmap operation need **? 
+  - 2DMultisample Texture, what's this in D3D11 ?
+  - IOSurface compatitable
 ## Input Layout vs  MTLVertexDescriptor
 ## Shader Program
 
