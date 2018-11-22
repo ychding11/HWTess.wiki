@@ -44,7 +44,10 @@
     - Attachment array of color, depth, stencil. 
     - Visibility Result buffer. How this buffer is written and queried ?
     - Layered Rendering, Tile Shading 
+    - Sample position operations of Multi-Sample technique
+    - So How does D3D11 do these things ?
   - It is used to create "Render Command Encoder" from commandBuffer by renderCommandEncoderWithDescriptor
+
 - Render Command Encoder
   - Contains an implicit "ClearColor" command.
   - Set "Render Pipe State"
