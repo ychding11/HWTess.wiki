@@ -18,7 +18,12 @@ Welcome to the HWTess wiki!
   - Maybe useful for PP Material.
   - Resources can be accessed by Custom Node is limited.
 - [custom-shaders-tutorial](https://www.raywenderlich.com/57-unreal-engine-4-custom-shaders-tutorial)
-### My Analysis
-- [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]() 
+
+//<!--
+### Integration of different Graphic API in UE4
+
+- [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
   - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
 - 
+
+-->
