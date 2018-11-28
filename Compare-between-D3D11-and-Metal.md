@@ -73,13 +73,15 @@
   - Set Textures 
   - Command Encoder is 1:1 to A Render Pass. 
     - There is no a Metal class or protocol to describe Render Pass. It is more a concepts than others in Rendering.
+
 - Command Buffer
-  - It packs "GPU Commands" explicitly by a "Command Encoder"
+  - It encodes and packs "GPU Commands" explicitly by a "Command Encoder"
   - Each thread can have its own "Command Buffer" and operates on it.
   - It has a addCompletedHandler interface to add call back function when command buffer completed execution.
 - Command Queue
   - It is a little like **Device Context** in D3D11.
   - It is thread safe which is much fit for multi-threading environment.
+  - Command Buffer can encoded with different encoders serially, So a Command Buffer may contain render commands, compute command, blit command.
 ---
 - MTLVertexDescriptor
 
