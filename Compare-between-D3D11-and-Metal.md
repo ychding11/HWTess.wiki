@@ -3,11 +3,14 @@
 <!--
 - Metal explicitly divides GPU job into three categories: Render, Compute, Copy.
   -  It is more fit for Modern GPU arch.
-- How about query of rendering and computing ?
+- How about state query of rendering and computing ?
   -  Is there an explicitly Types of APIs to do that ?
 - How about Geometry Shader in Metal ?
+- How about Blend Mode in Metal ?
+- Compared with D3D11, It has much less Stages. It put them into two categories: Vertex and Pixel.
+- Metal interleaves Compute into Rendering deeply.
 
-# Resource Management
+## Resources
 
 - MTLBuffer, storing **unformatted** data accessible to the GPU
   - Create buffer frome device with **new storage**, **reuse storage**, **copy data to new storage**. It is more powerful than those in D3D11.
@@ -19,38 +22,61 @@
   - How about "Unordered Access View" used in Compute Shader in D3D11 ? 
     - Without so called "Resources view", How does Metal make GPU Buffer accessible in Compute Shader.
   - How about **Constant Buffer** or **Uniform Buffer** in Metal ? Because There is no explicit type to do that.
+
 - MTLHeap and MTLDevice all have newBufferWithLength interface
   - what is difference between them ?
     - MTLHeap is only target against a certain GPU, can be cached by CPU. Seems accessible by both GPU and CPU.
     - MTLHeap is used to allocate Buffers and Textures. So It focused on block memory management.
   - MTLHeap is much like D3D11Buffer accessible by both GPU and CPU depending on memory usage.
-  - MTLResourceOptions is like Memory Usage in D3D11
-
-- Argument Buffer
-  - A MTLBuffer used to reduce CPU overhead of bind all kinds of resources by different API calls.
-  - It combines bindings of Buffers, textures and samplers into one CPU API call.
-    - So there is an encoder helping to encode those operations into AB.
-  - **There is no corresponding in D3D11** ?
+  - MTLHeap can improve memory efficiency.
+  - MTLResourceOptions in Metal is like Memory Usage in D3D11
 
 - MTLTexture, storing formatted image data accessible to the GPU. Following is good comments in metal code.    
   > Each image in a texture is a 1D, 2D, 2DMultisample, or 3D image. The texture contains one or more images arranged in a mipmap stack. If there are multiple mipmap stacks, each one is referred to as a slice of the texture. 1D, 2D, 2DMultisample, and 3D textures have a single slice. In 1DArray and 2DArray textures, every slice is an array element. A Cube texture always has 6 slices, one for each face. In a CubeArray texture, each set of six slices is one element in the array.    
   - Create with a MTLTextureDescriptor. Create with new storage,
   - MTLTexture has a MTLBuffer object inside. So we create a texture view for buffer.
-  - Buffer shared across address space.
+  - Support Buffer sharing across address space. Is this possible in D3D11 ?
   - Framebuffer only texture, Textures obtained from CAMetalDrawables.
   - Create new MTLTexture Object sharing storage with different pixel format.
   - Read and Write operation for MTLTexture, **are map and unmap operation need **? 
   - **2DMultisample Texture, what's this in D3D11** ?
   - IOSurface compatitable
-## Input Layout vs  MTLVertexDescriptor
-## Shader Program
-- Share part definitions between Metal and Metal Shading Language.
-- How Metal Shading language are compiled and linked ? 
-  - Metal provides no APIs to do this, instead, it depends on external tools to compile them, to archive them as a library. Then Load Library by API **newDefaultLibrary** .
-  - Compared with OGL and D3D11, it gives less control, is that a good thing ?
+- MTLVertexDescriptor
+
+- Shader Program
+  - Share the same definitions between Metal and Metal Shading Language.
+  - How Metal Shading language are compiled and linked ? 
+    - Metal provides no APIs to do this, instead, it depends on external tools to compile and archive them as a library.
+    - These tools are integrated with Xcode.
+    - After library archived, Create a Default Library from Device by API **newDefaultLibrary** . 
+    - Then Pick Shader Function from it.
+  - Compared with OGL and D3D11, Metal gives less control, is that a good thing ?
+
 - MTLFunctionConstantValues
   - control function by a dynamic way. CPU manipulates GPU resources.
-## Rasterizer Mode, Blend Mode, DepthStencil Mode
+
+- MTLIndirectCommandBuffer
+  - It is a GPU Device Resource, It is neither different from MTLBuffer nor MTLTexture.
+  - It stores encoded GPU Commands.
+    - They are **Indirect Commands**, represented by Metal class **MTLIndirectRenderCommand**.
+    - These commands are executed from Compute Shader. So GPU can issue draw calls by itself in this way.
+
+- Argument Buffer
+  - A MTLBuffer is used to reduce CPU overhead of binding resources by different API calls.
+  - It stores resource bindings of Buffers, textures and samplers.
+    - So there is an encoder helping to encode those bindings into Argument Buffer.
+  - **There is no corresponding in D3D11** ?
+
+- MTLFunction
+  - A handle to to intermediate Metal Shading code.
+  - Storing informations of intermediate code, such as function type, vertex attribute.
+  - message newArgumentEncoderWithBufferIndex: 
+    - Used to create an Argument Buffer Encoder to encode arguments into a MTLBuffer at a certain binding point, the layout of the encoded Buffer is identical to that in Metal Shading Code.
+  - MTLFunction is something like a bridge between Metal Shading Code and Objective-C.
+  - There is **NO** such mechanism in D3D11.
+  - **MTLArgumentEncoder** This type maybe tightly coupled with MTLFunction
+    - Encode Resource bindings and Store them in an Argument Buffer(MTLBuffer).
+    - Supported bings: Buffer, Texture, Sampler, Render Pipe State, Constant Data, ICB.
 
 - MTLRenderPassDescriptor
   - It is a description of output of the Render Pass, it is **NOT** present in D3D11.
@@ -87,7 +113,8 @@
 
 - **MTLDepthStencilDescriptor**
   - create **MTLDepthStencilState** object from device by newDepthStencilStateWithDescriptor
-    - depthWriteEnabled, depthCompareFunction
+    - depthWriteEnabled
+    - depthCompareFunction
 
 
 - MTLRenderPipelineDescriptor 
@@ -107,21 +134,7 @@
   - It is used to create MTLRenderPipelineState object from device by calling *newRenderPipelineStateWithDescriptor*
     - Is MTLRenderPipelineState to create a GPU representation from the description ? 
 
-- MTLIndirectCommandBuffer
-  - It is a GPU Device Resource, It is neither different from MTLBuffer nor MTLTexture.
-  - It stores encoded GPU Commands.
-    - They are **Indirect Commands**, represented by Metal class **MTLIndirectRenderCommand**.
-    - These commands are executed from Compute Shader. So GPU can issue draw calls by itself in this way.
-- MTLFunction
-  - A handle to to intermediate Metal Shading code.
-  - Storing informations of intermediate code, such as function type, vertex attribute.
-  - message newArgumentEncoderWithBufferIndex: 
-    - Used to create an Argument Buffer Encoder to encode arguments into a MTLBuffer at a certain binding point, the layout of the encoded Buffer is identical to that in Metal Shading Code.
-  - MTLFunction is something like a bridge between Metal Shading Code and Objective-C.
-  - There is **NO** such mechanism in D3D11.
-  - **MTLArgumentEncoder** This type maybe tightly coupled with MTLFunction
-    - Encode Resource bindings and Store them in an Argument Buffer(MTLBuffer).
-    - Supported bings: Buffer, Texture, Sampler, Render Pipe State, Constant Data, ICB.
+
 # Present Rendering Result
 
 
