@@ -9,10 +9,18 @@
   - Create buffer frome device with **new storage**, **reuse storage**, **copy data to new storage**. It is more powerful than those in D3D11.
   - Create Texture sharing Buffer data.
   - immutable and mutable, performance concern.
+  - Buffer update in CPU is quit easy. Compared with D3D11, there is no explicit map and unmap.
   - How about "Structed Buffer" in D3D11 ? 
     - By this type, we can treat GPU Buffer as an array of a user defined type.
   - How about "Unordered Access View" used in Compute Shader in D3D11 ? 
     - Without so called "Resources view", How does Metal make GPU Buffer accessible in Compute Shader.
+  - How about Constant Buffer or Uniform
+- MTLHeap and MTLDevice all have newBufferWithLength interface
+  - what is difference between them ?
+    - MTLHeap is only target against a certain GPU, can be cached by CPU. Seems accessible by both GPU and CPU.
+    - MTLHeap is used to allocate Buffers and Textures. So It focused on block memory management.
+  - MTLHeap is much like D3D11Buffer accessible by both GPU and CPU depending on memory usage.
+  - MTLResourceOptions is like Memory Usage in D3D11
 
 - Argument Buffer
   - A MTLBuffer used to reduce CPU overhead of bind all kinds of resources by different API calls.
@@ -41,12 +49,6 @@
 ## Rasterizer Mode, Blend Mode, DepthStencil Mode
 
 ## Vertex Buffer, Index Buffer, constant buffer
-- MTLHeap and MTLDevice all have newBufferWithLength interface
-  - what is difference between them ?
-    - MTLHeap is only target against a certain GPU, can be cached by CPU. Seems accessible by both GPU and CPU.
-    - MTLHeap is used to allocate Buffers and Textures. So It focused on block memory management.
-  - MTLHeap is much like D3D11Buffer accessible by both GPU and CPU depending on memory usage.
-  - MTLResourceOptions is like Memory Usage in D3D11
 
 - MTLRenderPassDescriptor
   - It is a description of output of the Render Pass, it is **NOT** present in D3D11.
