@@ -108,8 +108,14 @@
 - MTLIndirectCommandBuffer
   - It is a GPU Device Resource, It is neither different from MTLBuffer nor MTLTexture.
   - It stores encoded GPU Commands.
-    - They are **Indirect Commands**, represented by **MTLIndirectRenderCommand**.
+    - They are **Indirect Commands**, represented by Metal class **MTLIndirectRenderCommand**.
     - These commands are executed from Compute Shader. So GPU can issue draw calls by itself in this way.
+- MTLFunction
+  - A handle to to intermediate Metal Shading code.
+  - Storing informations of intermediate code, such as function type, vertex attribute.
+  - message newArgumentEncoderWithBufferIndex: 
+    - Used to create an Argument Buffer Encoder to encode arguments into a MTLBuffer at a certain binding point, the layout of the encoded Buffer is identical to that in Metal Shading Code.
+  - MTLFunction is something like a bridge between Metal Shading Code and Objective-C.
 
 # Present Rendering Result
 
