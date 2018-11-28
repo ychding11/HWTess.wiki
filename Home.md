@@ -1,6 +1,30 @@
 Welcome to the HWTess wiki!
 
 ## UE4 Learning (This will be removed late)
+
+<!--
+# Integration of different Graphic API in UE4
+Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
+- [FDynamicRHI* GDynamicRHI, Engine\Source\Runtime\RHI\Private\DynamicRHI.cpp]()
+  - This global pointer is polymorphic.
+  - It is used to implement dynamic binding to correct Graphic API.
+  - See How GDynamicRHI init [RHIInit() Engine\Source\Runtime\RHI\Private\DynamicRHI.cpp]().
+- Abstract[class FDynamicRHI, Engine\Source\Runtime\RHI\Public\DynamicRHI.h]()
+  - It is Used globally to abstract different Graphic API, such as Metal, D3D11, D3D12, Vulkan.
+  - The interfaces is mainly about all kinds of GPU resources creation, management and update.
+- [class FMetalDynamicRHI : public FDynamicRHI, Engine\Source\Runtime\Apple\MetalRHI\Public\MetalRHI.h]() 
+  - For example, In order to integrate into UE4, Metal must implements the Abstract Class. 
+
+- [class IDynamicRHIModule : public IModuleInterface Engine\Source\Runtime\RHI\Public\DynamicRHI.h]()
+  - Dynamic RHI Module must implement interface IDynamicRHIModule
+  - Dynamic RHI refers to Metal, D3D12, D3D11, OpenGL, Vulkan.
+  - Each Graphic API has its own way to init Dynamic RHI.
+  - For example, Apple  [PlatformCreateDynamicRHI() Engine\Source\Runtime\RHI\Private\Apple\AppleDynamicRHI.cpp]()
+
+- [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
+  - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry 
+-->
+
 ### Add a GlobalShader into UE4 and use console variable to Control
 - choose file to edit[\Engine\Source\Runtime\Renderer\Private\DeferredShadingRenderer.cpp]()
 - [Reference page for UE4.20](http://rcaloca.blogspot.com/2018/01/adding-global-shaders-to-ue4-v20.html)
@@ -19,11 +43,3 @@ Welcome to the HWTess wiki!
   - Resources can be accessed by Custom Node is limited.
 - [custom-shaders-tutorial](https://www.raywenderlich.com/57-unreal-engine-4-custom-shaders-tutorial)
 
-//<!--
-### Integration of different Graphic API in UE4
-
-- [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
-  - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
-- 
-
--->
