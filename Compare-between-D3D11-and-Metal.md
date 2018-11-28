@@ -116,6 +116,7 @@
   - message newArgumentEncoderWithBufferIndex: 
     - Used to create an Argument Buffer Encoder to encode arguments into a MTLBuffer at a certain binding point, the layout of the encoded Buffer is identical to that in Metal Shading Code.
   - MTLFunction is something like a bridge between Metal Shading Code and Objective-C.
+  - There is **NO** such mechanism in D3D11.
 
 # Present Rendering Result
 
