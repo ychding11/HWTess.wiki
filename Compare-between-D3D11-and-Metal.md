@@ -117,7 +117,9 @@
     - Used to create an Argument Buffer Encoder to encode arguments into a MTLBuffer at a certain binding point, the layout of the encoded Buffer is identical to that in Metal Shading Code.
   - MTLFunction is something like a bridge between Metal Shading Code and Objective-C.
   - There is **NO** such mechanism in D3D11.
-
+  - **MTLArgumentEncoder** This type maybe tightly coupled with MTLFunction
+    - Encode Resource bindings and Store them in an Argument Buffer(MTLBuffer).
+    - Supported bings: Buffer, Texture, Sampler, Render Pipe State, Constant Data, ICB.
 # Present Rendering Result
 
 
