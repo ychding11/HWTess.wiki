@@ -3,6 +3,9 @@
 <!--
 - Metal explicitly divides GPU job into three categories: Render, Compute, Copy.
   -  It is more fit for Modern GPU arch.
+- How about query of rendering and computing ?
+  -  Is there an explicitly Types of APIs to do that ?
+
 # Resource Management
 
 - MTLBuffer, storing **unformatted** data accessible to the GPU
