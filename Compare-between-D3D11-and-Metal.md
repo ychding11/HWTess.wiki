@@ -5,6 +5,7 @@
   -  It is more fit for Modern GPU arch.
 - How about query of rendering and computing ?
   -  Is there an explicitly Types of APIs to do that ?
+- How about Geometry Shader in Metal ?
 
 # Resource Management
 
@@ -51,8 +52,6 @@
   - control function by a dynamic way. CPU manipulates GPU resources.
 ## Rasterizer Mode, Blend Mode, DepthStencil Mode
 
-## Vertex Buffer, Index Buffer, constant buffer
-
 - MTLRenderPassDescriptor
   - It is a description of output of the Render Pass, it is **NOT** present in D3D11.
   - It is like FrameBuffer in OGL.
@@ -82,26 +81,37 @@
   - It is a little like **Device Context** in D3D11.
   - It is thread safe which is much fit for multi-threading environment.
 ---
-
-## Resources view Bind
-- MTLDepthStencilDescriptor
-  - create MTLDepthStencilState object from device by newDepthStencilStateWithDescriptor
 - MTLVertexDescriptor
+
+- **MTLDepthStencilDescriptor**
+  - create **MTLDepthStencilState** object from device by newDepthStencilStateWithDescriptor
+    - depthWriteEnabled, depthCompareFunction
+
+
 - MTLRenderPipelineDescriptor 
-  - Almost all render pipe states are included
-    - Vertex shader and Fragment shader, source code or binary ?
+  - render pipe states in Metal
+    - Vertex shader function and Fragment shader function.
       - It is different from D3D11. 
       - D3D11 first compiles source code into byte code, then generates different shader objects from byte code.
       - D3D11 binds different shader objects to Device Context dynamically at run time.
-    - vertex layout description, rasterizer sample count
-    - color attachment description array, 
+    - vertex layout description, 
+    - rasterizer sample count
+    - color attachment description array, so multiple attachments are possible. 
     - depth format are stencil format
       - D3D11 use Resource View to set format.
-    - Tessellation stage related settings.
+    - Tessellation related settings.
     - MTLPipelineBufferDescriptorArray, what is this ?
     - How about shaders in tessellation and geometry stage ?
   - It is used to create MTLRenderPipelineState object from device by calling *newRenderPipelineStateWithDescriptor*
     - Is MTLRenderPipelineState to create a GPU representation from the description ? 
-# Interact with window system
+
+- MTLIndirectCommandBuffer
+  - It is a GPU Device Resource, It is neither different from MTLBuffer nor MTLTexture.
+  - It stores encoded GPU Commands.
+    - They are **Indirect Commands**, represented by **MTLIndirectRenderCommand**.
+    - These commands are executed from Compute Shader. So GPU can issue draw calls by itself in this way.
+
+# Present Rendering Result
+
 
 -->
