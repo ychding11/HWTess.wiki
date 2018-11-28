@@ -14,7 +14,7 @@
     - By this type, we can treat GPU Buffer as an array of a user defined type.
   - How about "Unordered Access View" used in Compute Shader in D3D11 ? 
     - Without so called "Resources view", How does Metal make GPU Buffer accessible in Compute Shader.
-  - How about Constant Buffer or Uniform
+  - How about **Constant Buffer** or **Uniform Buffer** in Metal ? Because There is no explicit type to do that.
 - MTLHeap and MTLDevice all have newBufferWithLength interface
   - what is difference between them ?
     - MTLHeap is only target against a certain GPU, can be cached by CPU. Seems accessible by both GPU and CPU.
@@ -24,9 +24,9 @@
 
 - Argument Buffer
   - A MTLBuffer used to reduce CPU overhead of bind all kinds of resources by different API calls.
-  - It combines bindings of Buffers, textures and samplers into one CPU API call
-  - **There is no such things in D3D11**.
-  - 
+  - It combines bindings of Buffers, textures and samplers into one CPU API call.
+    - So there is an encoder helping to encode those operations into AB.
+  - **There is no corresponding in D3D11** ?
 
 - MTLTexture, storing formatted image data accessible to the GPU. Following is good comments in metal code.    
   > Each image in a texture is a 1D, 2D, 2DMultisample, or 3D image. The texture contains one or more images arranged in a mipmap stack. If there are multiple mipmap stacks, each one is referred to as a slice of the texture. 1D, 2D, 2DMultisample, and 3D textures have a single slice. In 1DArray and 2DArray textures, every slice is an array element. A Cube texture always has 6 slices, one for each face. In a CubeArray texture, each set of six slices is one element in the array.    
