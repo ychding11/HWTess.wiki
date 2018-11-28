@@ -9,9 +9,14 @@
   - Create buffer frome device with **new storage**, **reuse storage**, **copy data to new storage**. It is more powerful than those in D3D11.
   - Create Texture sharing Buffer data.
   - immutable and mutable, performance concern.
+  - How about "Structed Buffer" in D3D11 ? 
+    - By this type, we can treat GPU Buffer as an array of a user defined type.
+  - How about "Unordered Access View" used in Compute Shader in D3D11 ? 
+    - Without so called "Resources view", How does Metal make GPU Buffer accessible in Compute Shader.
+
 - Argument Buffer
   - A MTLBuffer used to reduce CPU overhead of bind all kinds of resources by different API calls.
-  - It combines binding of Buffers, textures and samplers into one CPU API call
+  - It combines bindings of Buffers, textures and samplers into one CPU API call
   - **There is no such things in D3D11**.
   - 
 
@@ -29,6 +34,8 @@
 ## Shader Program
 - Share part definitions between Metal and Metal Shading Language.
 - How Metal Shading language are compiled and linked ? 
+  - Metal provides no APIs to do this, instead, it depends on external tools to compile them, to archive them as a library. Then Load Library by API **newDefaultLibrary** .
+  - Compared with OGL and D3D11, it gives less control, is that a good thing ?
 - MTLFunctionConstantValues
   - control function by a dynamic way. CPU manipulates GPU resources.
 ## Rasterizer Mode, Blend Mode, DepthStencil Mode
@@ -54,24 +61,23 @@
   - It is used to create "Render Command Encoder" from commandBuffer by renderCommandEncoderWithDescriptor
 
 - Render Command Encoder
+  - Mostly it is used to describe what GPU command it can encode.
   - Contains an implicit "ClearColor" command.
   - Set "Render Pipe State"
   - Set Buffers and Update buffers for Vertex and Fragment
     - Those "buffer updates" in D3D11 requires "map" and "unmap".
   - Set Textures 
-  - Render Command Encoder is 1:1 to A Render Pass. There is no a Metal class or protocol to describe Render Pass. It is more a concepts than others in Rendering.
-
-- https://developer.apple.com/documentation/metal/advanced_command_setup/basic_indirect_command_buffers
-
+  - Command Encoder is 1:1 to A Render Pass. 
+    - There is no a Metal class or protocol to describe Render Pass. It is more a concepts than others in Rendering.
 - Command Buffer
   - It packs "GPU Commands" explicitly by a "Command Encoder"
   - Each thread can have its own "Command Buffer" and operates on it.
   - It has a addCompletedHandler interface to add call back function when command buffer completed execution.
 - Command Queue
-  - It is much like DeviceContext in D3D11.
+  - It is a little like **Device Context** in D3D11.
   - It is thread safe which is much fit for multi-threading environment.
 ---
-# Render Pipe Control
+
 ## Resources view Bind
 - MTLDepthStencilDescriptor
   - create MTLDepthStencilState object from device by newDepthStencilStateWithDescriptor
