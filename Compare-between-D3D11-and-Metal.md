@@ -24,7 +24,8 @@
   - How about **Constant Buffer** or **Uniform Buffer** in Metal ? Because There is no explicit type to do that.
 
 - MTLHeap and MTLDevice all have newBufferWithLength interface
-  - what is difference between them ?
+  - It requires a descriptor to Create a MTLHeap from Device, There is no such requirements for MTLBuffer.
+  - What is difference between them ?
     - MTLHeap is only target against a certain GPU, can be cached by CPU. Seems accessible by both GPU and CPU.
     - MTLHeap is used to allocate Buffers and Textures. So It focused on block memory management.
   - MTLHeap is much like D3D11Buffer accessible by both GPU and CPU depending on memory usage.
@@ -38,10 +39,11 @@
   - Support Buffer sharing across address space. Is this possible in D3D11 ?
   - Framebuffer only texture, Textures obtained from CAMetalDrawables.
   - Create new MTLTexture Object sharing storage with different pixel format.
-  - Read and Write operation for MTLTexture, **are map and unmap operation need **? 
+  - MTLTextureUsage determines how the texture be used ? read in shader, write in shader, or as a render target.
+  - Read and Write for MTLTexture from CPU , **are map and unmap operation need **? 
+    - In Metal, Blit Command can do Texture Copy in GPU. In D3D11, It do this by a single API call.
   - **2DMultisample Texture, what's this in D3D11** ?
   - IOSurface compatitable
-- MTLVertexDescriptor
 
 - Shader Program
   - Share the same definitions between Metal and Metal Shading Language.
@@ -91,12 +93,14 @@
   - It is used to create "Render Command Encoder" from commandBuffer by renderCommandEncoderWithDescriptor
 
 - Render Command Encoder
-  - Mostly it is used to describe what GPU command it can encode.
-  - Contains an implicit "ClearColor" command.
-  - Set "Render Pipe State"
-  - Set Buffers and Update buffers for Vertex and Fragment
+  - Mostly it is used to describe GPU commands it can encode.
+  - It is created from Command Buffer with a Render Pass descriptor. But for Compute and Blit, There is no such constraints.
+  - GPU command Examples:
+    - Contains an implicit "ClearColor" command.
+    - Set "Render Pipe State"
+    - Set Buffers and Update buffers for Vertex and Fragment
     - Those "buffer updates" in D3D11 requires "map" and "unmap".
-  - Set Textures 
+    - Set Textures 
   - Command Encoder is 1:1 to A Render Pass. 
     - There is no a Metal class or protocol to describe Render Pass. It is more a concepts than others in Rendering.
 
@@ -109,7 +113,6 @@
   - It is thread safe which is much fit for multi-threading environment.
   - Command Buffer can encoded with different encoders serially, So a Command Buffer may contain render commands, compute command, blit command.
 ---
-- MTLVertexDescriptor
 
 - **MTLDepthStencilDescriptor**
   - create **MTLDepthStencilState** object from device by newDepthStencilStateWithDescriptor
