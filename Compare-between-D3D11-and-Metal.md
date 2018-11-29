@@ -42,6 +42,7 @@
   - MTLTextureUsage determines how the texture be used ? read in shader, write in shader, or as a render target.
   - Read and Write for MTLTexture from CPU , **are map and unmap operation need **? 
     - In Metal, Blit Command can do Texture Copy in GPU. In D3D11, It do this by a single API call.
+    - In Metal, Create Texture from an Image on disk is done by MTKTextureLoader. So MTKTextureLoader will be included if other framework wants to integrate Metal ?
   - **2DMultisample Texture, what's this in D3D11** ?
   - IOSurface compatitable
 
