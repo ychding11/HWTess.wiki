@@ -25,13 +25,20 @@ Welcome to the HWTess wiki!
   - [mtlpp  C++ wrapper around Metal](https://github.com/naleksiev/mtlpp)
 - [Engine\Source\Runtime\Apple\MetalRHI\Public\MetalResources.h]()
   - Metal defines all kinds of GPU Resources here, such as **FMetalRHIBuffer**, **FMetalTexture**, **FMetalHullShader**.
+### Buffer Resource
 - The relationship between FMetalRHIBuffer and FMetalBuffer ?
 - MetalRHI maintains an MetalDeviceContext which is responsible for creation of cached Resources such a Buffer.
   - [FMetalContext Engine\Source\Runtime\Apple\MetalRHI\Private\MetalContext.h]()
     - It maintains information of Device Resources and act as an resource service provider.
   - [FMetalDeviceContext Engine\Source\Runtime\Apple\MetalRHI\Private\MetalContext.h]()
     - It based on FMetalContext, but can do more things at a big granularity.
-
+### Shader Resource
+- [class TMetalBaseShader Engine\Source\Runtime\Apple\MetalRHI\Public\MetalResources.h]()
+  - TMetalBaseShader is the base class for all other kinds of shader in Metal, it is templated.
+- Create [FMetalVertexShader]() Object from source code or byte code.
+- Create [FMetalVertexShader]() Object from FRHIShaderLibrary Object.
+- [FMetalVertexShader]() Object is then converted to FVertexShaderRHIRef used by RHI.
+  - FVertexShaderRHIRef is a **reference count** smart pointer type, implemented by template.
 
 - [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
   - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry 
