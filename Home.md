@@ -2,7 +2,7 @@ Welcome to the HWTess wiki!
 
 ## UE4 Learning (This will be removed late)
 
-<!--
+//<!--
 # Integration of different Graphic API in UE4
 ## How different APIs are integrated ?
 - [FDynamicRHI* GDynamicRHI, Engine\Source\Runtime\RHI\Private\DynamicRHI.cpp]()
@@ -24,6 +24,10 @@ Welcome to the HWTess wiki!
 - The implementation is a mix of Objective-C && C++.
 - [Engine\Source\Runtime\Apple\MetalRHI\Public\MetalResources.h]()
   - Metal defines all kinds of GPU Resources here, such as **FMetalRHIBuffer**, **FMetalTexture**, **FMetalHullShader**.
+- The relationship between FMetalRHIBuffer and FMetalBuffer ?
+- MetalRHI maintains an MetalDeviceContext which is responsible for creation of cached Resources such a Buffer.
+
+
 - [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
   - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry 
 Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
