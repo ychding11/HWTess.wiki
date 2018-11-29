@@ -18,10 +18,12 @@ Welcome to the HWTess wiki!
 - [class IDynamicRHIModule : public IModuleInterface Engine\Source\Runtime\RHI\Public\DynamicRHI.h]()
   - Dynamic RHI Module must implement interface IDynamicRHIModule
   - Dynamic RHI refers to Metal, D3D12, D3D11, OpenGL, Vulkan.
-  - Each Graphic API has its own way to init Dynamic RHI.
+  - Each Graphic API has its own way to init Dynamic RHI. That is to implement its own **PlatformCreateDynamicRHI()**.
   - For example, Apple  [PlatformCreateDynamicRHI() Engine\Source\Runtime\RHI\Private\Apple\AppleDynamicRHI.cpp]()
-## How Resources are created ?
-
+## How Resources are created in Metal ?
+- The implementation is a mix of Objective-C && C++.
+- [Engine\Source\Runtime\Apple\MetalRHI\Public\MetalResources.h]()
+  - Metal defines all kinds of GPU Resources here, such as **FMetalRHIBuffer**, **FMetalTexture**, **FMetalHullShader**.
 - [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
   - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry 
 Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
