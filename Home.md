@@ -48,6 +48,8 @@ Welcome to the HWTess wiki!
   - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry 
 Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
 
+- Threading Related [Engine\Source\Runtime\RenderCore\Public\RenderingThread.h]
+
 -->
 
 ### Add a GlobalShader into UE4 and use console variable to Control
