@@ -27,6 +27,10 @@ Welcome to the HWTess wiki!
   - Metal defines all kinds of GPU Resources here, such as **FMetalRHIBuffer**, **FMetalTexture**, **FMetalHullShader**.
 - The relationship between FMetalRHIBuffer and FMetalBuffer ?
 - MetalRHI maintains an MetalDeviceContext which is responsible for creation of cached Resources such a Buffer.
+  - [FMetalContext Engine\Source\Runtime\Apple\MetalRHI\Private\MetalContext.h]()
+    - It maintains information of Device Resources and act as an resource service provider.
+  - [FMetalDeviceContext Engine\Source\Runtime\Apple\MetalRHI\Private\MetalContext.h]()
+    - It based on FMetalContext, but can do more things at a big granularity.
 
 
 - [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
