@@ -40,6 +40,10 @@ Welcome to the HWTess wiki!
 - [FMetalVertexShader]() Object is then converted to FVertexShaderRHIRef used by RHI.
   - FVertexShaderRHIRef is a **reference count** smart pointer type, implemented by template.
 
+- [FMetalCompiledShaderKey Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp]() How is Hash Key of compiled Metal Shading Language Function generated is included in this class.
+- [HashCombine(), GetTypeHash() Engine\Source\Runtime\Core\Public\Templates\TypeHash.h]() Those function construct Hash functions in UE4.
+- [FMetalCompiledShaderCache Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp ]() This class defines how is the cache organized. It is two-level cache, [hash key, function]  [function, library]. The Cache is implemented as a singleton. 
+
 - [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
   - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry 
 Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
