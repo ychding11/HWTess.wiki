@@ -5,6 +5,10 @@ Welcome to the HWTess wiki!
 <!--
 # Integration of different Graphic API in UE4
 ## How different APIs are integrated ?
+- Common Definitions in UE4 [Engine\Source\Runtime\RHI\Public\RHIDefinitions.h](), For example
+  - ERasterizerCullMode ERasterizerFillMode
+  - MaxSimultaneousRenderTargets MaxVertexElementCount MaxSimultaneousUAVs
+  - EUniformBufferUsage EPrimitiveType
 - [FDynamicRHI* GDynamicRHI, Engine\Source\Runtime\RHI\Private\DynamicRHI.cpp]()
   - This global pointer is polymorphic.
   - It is used to implement dynamic binding to correct Graphic API.
