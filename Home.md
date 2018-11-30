@@ -58,8 +58,8 @@ Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11Dynam
 -->
 
 ### Add a GlobalShader into UE4 and use console variable to Control
-- choose file to edit[\Engine\Source\Runtime\Renderer\Private\DeferredShadingRenderer.cpp]()
-- [Reference page for UE4.20](http://rcaloca.blogspot.com/2018/01/adding-global-shaders-to-ue4-v20.html)
+- File to edit [Engine\Source\Runtime\Renderer\Private\DeferredShadingRenderer.cpp]()
+- [Reference for UE4.20](http://rcaloca.blogspot.com/2018/01/adding-global-shaders-to-ue4-v20.html)
 - I want to know the following things about shader in UE4
   - How is Shader compiled ? Bytecode keep in memory ?
   - How is Shader Object created in case of different graphic lib such as D3D11, OGL? 
