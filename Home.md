@@ -5,6 +5,7 @@ Welcome to the HWTess wiki!
 <!--
 # Integration of different Graphic API in UE4
 ## How different APIs are integrated ?
+- Some Resources are created in Main Thread, but some resources in Rendering Thread.
 - Common Definitions in UE4 [Engine\Source\Runtime\RHI\Public\RHIDefinitions.h](), For example
   - ERasterizerCullMode ERasterizerFillMode
   - MaxSimultaneousRenderTargets MaxVertexElementCount MaxSimultaneousUAVs
