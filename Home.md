@@ -5,11 +5,12 @@ Welcome to the HWTess wiki!
 <!--
 # Integration of different Graphic API in UE4
 ## How different APIs are integrated ?
-- Some Resources are created in Main Thread, but some resources in Rendering Thread.
+- Some Graphic Resources are created in Main Thread, but other resources in Rendering Thread.
 - Common Definitions in UE4 [Engine\Source\Runtime\RHI\Public\RHIDefinitions.h](), For example
   - ERasterizerCullMode ERasterizerFillMode
   - MaxSimultaneousRenderTargets MaxVertexElementCount MaxSimultaneousUAVs
   - EUniformBufferUsage EPrimitiveType
+  - Those types are available to all Dynamic RHI.
 - [FDynamicRHI* GDynamicRHI, Engine\Source\Runtime\RHI\Private\DynamicRHI.cpp]()
   - This global pointer is polymorphic.
   - It is used to implement dynamic binding to correct Graphic API.
@@ -40,14 +41,16 @@ Welcome to the HWTess wiki!
 ### Shader Resource
 - [class TMetalBaseShader Engine\Source\Runtime\Apple\MetalRHI\Public\MetalResources.h]()
   - TMetalBaseShader is the base class for all other kinds of shader in Metal, it is templated.
-- Create [FMetalVertexShader]() Object from source code or byte code.
-- Create [FMetalVertexShader]() Object from FRHIShaderLibrary Object.
-- [FMetalVertexShader]() Object is then converted to FVertexShaderRHIRef used by RHI.
-  - FVertexShaderRHIRef is a **reference count** smart pointer type, implemented by template.
-
-- [FMetalCompiledShaderKey Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp]() How is Hash Key of compiled Metal Shading Language Function generated is included in this class.
-- [HashCombine(), GetTypeHash() Engine\Source\Runtime\Core\Public\Templates\TypeHash.h]() Those function construct Hash functions in UE4.
-- [FMetalCompiledShaderCache Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp ]() This class defines how is the cache organized. It is two-level cache, [hash key, function]  [function, library]. The Cache is implemented as a singleton. 
+- For example, Vertex Shader in Metal implementation has two APIs to create Shader Object.
+  - Create [FMetalVertexShader]() Object from source code or byte code.
+  - Create [FMetalVertexShader]() Object from FRHIShaderLibrary Object.
+  - Those APIs create [FMetalVertexShader]() Object to Represent Vertex Shader in Metal. Then the newly created object is 
+ converted to FVertexShaderRHIRef which is the type used by RHI.
+    - [FVertexShaderRHIRef]() is a **reference count based** smart pointer type, implemented by template.
+- Compiled Shaders are cached and managed to improve performance.
+  - Class [FMetalCompiledShaderKey Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp]() How is Hash Key of compiled Metal Shading Language Function generated is included in this class.
+  - Function [HashCombine(), GetTypeHash() Engine\Source\Runtime\Core\Public\Templates\TypeHash.h]() Those function construct Hash functions in UE4.
+  - Class [FMetalCompiledShaderCache Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp ]() This class defines how is the cache organized. It is two-level cache, [hash key, function]  [function, library]. The Cache is implemented as a singleton. 
 
 - [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
   - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry 
