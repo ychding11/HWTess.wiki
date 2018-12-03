@@ -6,6 +6,7 @@ Welcome to the HWTess wiki!
 # Integration of different Graphic API in UE4
 ## How different APIs are integrated ?
 - Some Graphic Resources are created in Main Thread, but other resources in Rendering Thread.
+- Threading Related definitions located at [Engine\Source\Runtime\RenderCore\Public\RenderingThread.h]
 - Common Definitions in UE4 [Engine\Source\Runtime\RHI\Public\RHIDefinitions.h](), For example
   - ERasterizerCullMode ERasterizerFillMode
   - MaxSimultaneousRenderTargets MaxVertexElementCount MaxSimultaneousUAVs
@@ -48,15 +49,19 @@ Welcome to the HWTess wiki!
  converted to FVertexShaderRHIRef which is the type used by RHI.
     - [FVertexShaderRHIRef]() is a **reference count based** smart pointer type, implemented by template.
 - Compiled Shaders are cached and managed to improve performance.
-  - Class [FMetalCompiledShaderKey Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp]() How is Hash Key of compiled Metal Shading Language Function generated is included in this class.
-  - Function [HashCombine(), GetTypeHash() Engine\Source\Runtime\Core\Public\Templates\TypeHash.h]() Those function construct Hash functions in UE4.
-  - Class [FMetalCompiledShaderCache Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp ]() This class defines how is the cache organized. It is two-level cache, [hash key, function]  [function, library]. The Cache is implemented as a singleton. 
+  - Class [FMetalCompiledShaderKey]()<sup>Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp</sup>  It defines Hash Key of compiled Function in Metal Shading Language.
+  - Function [HashCombine(), GetTypeHash() ]()<sup>Engine\Source\Runtime\Core\Public\Templates\TypeHash.h</sup> They construct Hash functions in UE4.
+  - Class [FMetalCompiledShaderCache Engine\Source\Runtime\Apple\MetalRHI\Private\MetalShaders.cpp ]()
+    - This class defines the cache organization. It is a two-level cache, [hash key, function]  [function, library]. 
+    - The Cache is implemented as a singleton. 
 
-- [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
-  - Handles all code about D3D11 shader objects creation such as Vertex shader, Domain Shader, Hull Shader, Geometry 
-Shader, Compute Shader and Pixel shader. These are handled by [class FD3D11DynamicRHI]().
+- File [\Engine\Source\Runtime\Windows\D3D11RHI\Private\D3D11Shaders.cpp]()
+  - It includes all code about D3D11 shader object creation.
+  - For example Vertex shader, Domain Shader, Hull Shader, Geometry Shader, Compute Shader and Pixel shader. 
+  - These are used by class [FD3D11DynamicRHI]().
+  - I suppose every RHI shall have such a file to adapt to raw API.
 
-- Threading Related [Engine\Source\Runtime\RenderCore\Public\RenderingThread.h]
+
 
 -->
 
