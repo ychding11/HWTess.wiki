@@ -28,12 +28,13 @@ Welcome to the HWTess wiki!
   - Each Graphic API has its own way to init Dynamic RHI. That is to implement its own **PlatformCreateDynamicRHI()**.
   - For example, Apple  [PlatformCreateDynamicRHI() Engine\Source\Runtime\RHI\Private\Apple\AppleDynamicRHI.cpp]()
 ## How Resources are created in Metal ?
-- The implementation is a mix of Objective-C && C++. 
+- The implementation is a **mix of Objective-C && C++**. 
   - [mtlpp  C++ wrapper around Metal](https://github.com/naleksiev/mtlpp)
-- [Engine\Source\Runtime\Apple\MetalRHI\Public\MetalResources.h]()
-  - Metal defines all kinds of GPU Resources here, such as **FMetalRHIBuffer**, **FMetalTexture**, **FMetalHullShader**.
+- File [Engine\Source\Runtime\Apple\MetalRHI\Public\MetalResources.h]()
+  - Metal defines all kinds of GPU Resources in it, such as **FMetalRHIBuffer**, **FMetalTexture**, **FMetalHullShader**.
 ### Buffer Resource
 - The relationship between FMetalRHIBuffer and FMetalBuffer ?
+- Buffers are cached Resources.
 - MetalRHI maintains an MetalDeviceContext which is responsible for creation of cached Resources such a Buffer.
   - [FMetalContext Engine\Source\Runtime\Apple\MetalRHI\Private\MetalContext.h]()
     - It maintains information of Device Resources and act as an resource service provider.
