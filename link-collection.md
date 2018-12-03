@@ -1,0 +1,2 @@
+- [diaryofagraphicsprogrammer](https://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html)
+- [screen-space-glossy-reflections](http://roar11.com/2015/07/screen-space-glossy-reflections/)
