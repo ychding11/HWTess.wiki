@@ -4,9 +4,16 @@ Welcome to the HWTess wiki!
 
 <!--
 # Integration of different Graphic API in UE4
-## How different APIs are integrated ?
+## Threading in Rendering
 - Some Graphic Resources are created in Main Thread, but other resources in Rendering Thread.
 - Threading Related definitions located at [Engine\Source\Runtime\RenderCore\Public\RenderingThread.h]
+- Class [FRHICommandListExecutor ](Engine\Source\Runtime\RHI\Public\RHICommandList.h)
+  - It defines how to execute RHI Command list.
+  - What is the actual structure of a Command list ?
+- Global Variable [FRHICommandListExecutor GRHICommandList](Engine\Source\Runtime\RHI\Private\RHICommandList.cpp)
+  - It gives a global reference When a command list flush itself. 
+
+## How different APIs are integrated ?
 - Common Definitions in UE4 [Engine\Source\Runtime\RHI\Public\RHIDefinitions.h](), For example
   - ERasterizerCullMode ERasterizerFillMode
   - MaxSimultaneousRenderTargets MaxVertexElementCount MaxSimultaneousUAVs
