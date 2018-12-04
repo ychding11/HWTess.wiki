@@ -1,2 +1,3 @@
 - [diaryofagraphicsprogrammer](https://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html)
 - [screen-space-glossy-reflections](http://roar11.com/2015/07/screen-space-glossy-reflections/)
+- [GPU-Pro-Advanced-Rendering-Techniques-174](http://what-when-how.com/Tutorial/topic-547pjramj8/GPU-Pro-Advanced-Rendering-Techniques-174.html)
