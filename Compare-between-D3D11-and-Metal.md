@@ -1,6 +1,6 @@
 - waiting for update...
 
-<!--
+/<!--
 - Metal explicitly divides GPU job into three categories: Render, Compute, Copy.
   -  It is more fit for Modern GPU arch.
 - How about state query of rendering and computing ?
@@ -11,8 +11,8 @@
 - Metal interleaves Compute into Rendering deeply.
 
 ## Resources
-
-- MTLBuffer, storing **unformatted** data accessible to the GPU
+### MTLBuffer
+  - It is used to store **unformatted** data accessible to GPU.
   - Create buffer frome device with **new storage**, **reuse storage**, **copy data to new storage**. It is more powerful than those in D3D11.
   - Create Texture sharing Buffer data.
   - immutable and mutable, performance concern.
@@ -20,9 +20,9 @@
   - How about "Structed Buffer" in D3D11 ? 
     - By this type, we can treat GPU Buffer as an array of a user defined type.
   - How about "Unordered Access View" used in Compute Shader in D3D11 ? 
-    - Without so called "Resources view", How does Metal make GPU Buffer accessible in Compute Shader.
-  - How about **Constant Buffer** or **Uniform Buffer** in Metal ? Because There is no explicit type to do that.
-
+  - There is no so called "Resources view" in D3D11, Metal directly bind Buffers to GPU slots. And It distinguishs Fragment and Vertex. 
+  - How about **Constant Buffer** or **Uniform Buffer** in Metal ? Because There is no explicit API to do that.
+  
 - MTLHeap and MTLDevice all have newBufferWithLength interface
   - It requires a descriptor to Create a MTLHeap from Device, There is no such requirements for MTLBuffer.
   - What is difference between them ?
@@ -138,8 +138,9 @@
   - It is used to create MTLRenderPipelineState object from device by calling *newRenderPipelineStateWithDescriptor*
     - Is MTLRenderPipelineState to create a GPU representation from the description ? 
 
-
 # Present Rendering Result
 
-
 -->
+
+# Blogs for Other Graphic API
+- [directx-12 overview](https://blogs.msdn.microsoft.com/directx/2014/03/20/directx-12/)
