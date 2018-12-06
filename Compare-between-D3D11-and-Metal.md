@@ -12,17 +12,19 @@
 
 ## Resources
 ### MTLBuffer
-  - It is used to store **unformatted** data accessible to GPU.
-  - Create buffer frome device with **new storage**, **reuse storage**, **copy data to new storage**. It is more powerful than those in D3D11.
-  - Create Texture sharing Buffer data.
-  - immutable and mutable, performance concern.
-  - Buffer update in CPU is quit easy. Compared with D3D11, there is no explicit map and unmap.
-  - How about "Structed Buffer" in D3D11 ? 
-    - By this type, we can treat GPU Buffer as an array of a user defined type.
-  - How about "Unordered Access View" used in Compute Shader in D3D11 ? 
-  - There is no so called "Resources view" in D3D11, Metal directly bind Buffers to GPU slots. And It distinguishs Fragment and Vertex. 
-  - How about **Constant Buffer** or **Uniform Buffer** in Metal ? Because There is no explicit API to do that.
-  
+ - It is used to store **unformatted** data accessible to GPU.
+ - Metal creates Buffer with storage option: Shared, Managed and Private. There is NO Buffer Usage in Metal. How does Metal exploit Buffer performance according to Buffer Usage ?  Does mean MTLBuffer supports all access, you can read, write and updte at your will ?
+- Unlike D3D, there is NO so called "Resources view" in Metal, Metal directly bind Buffers to GPU slots. It seems much simpler than D3D. So why Microsoft did not choose this way ?  Does this have performance overhead ?
+  - How about Constant Buffer in Metal ?  There is no explicit API to do that. Does this mean a performance loss ?
+- Create buffer frome device with **new storage**, **reuse storage**, **copy data to new storage**. It is more useful than those in D3D11 and OGL.
+- Create Texture sharing Buffer data.
+- immutable and mutable, performance concern.
+- Buffer update is quit easy in Metal. Compared with D3D11, there is no explicit map and unmap.
+  - Suppose there is a big MTLBuffer, one part of it is in a draw call, can we can update the other part of it on CPU side at the same time ?
+- How about "Structed Buffer" and "Byte address buffer" in Metal?  These type are explicitly supplied in D3D.
+- How about "Unordered Access View" used in Compute Shader in D3D11 ?  Does that mean all MTLBuffer support out of order accessing ?
+
+### MTLHeap  
 - MTLHeap and MTLDevice all have newBufferWithLength interface
   - It requires a descriptor to Create a MTLHeap from Device, There is no such requirements for MTLBuffer.
   - What is difference between them ?
