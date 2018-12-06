@@ -34,19 +34,27 @@ Welcome to the HWTess wiki!
   - Dynamic RHI refers to Metal, D3D12, D3D11, OpenGL, Vulkan.
   - Each Graphic API has its own way to init Dynamic RHI. That is to implement its own **PlatformCreateDynamicRHI()**.
   - For example, Apple  [PlatformCreateDynamicRHI() Engine\Source\Runtime\RHI\Private\Apple\AppleDynamicRHI.cpp]()
+
 ## How Resources are created in Metal ?
 - The implementation is a **mix of Objective-C && C++**. 
   - [mtlpp  C++ wrapper around Metal](https://github.com/naleksiev/mtlpp)
 - File [Engine\Source\Runtime\Apple\MetalRHI\Public\MetalResources.h]()
   - Metal defines all kinds of GPU Resources in it, such as **FMetalRHIBuffer**, **FMetalTexture**, **FMetalHullShader**.
+
 ### Buffer Resource
 - The relationship between FMetalRHIBuffer and FMetalBuffer ?
 - Buffers are cached Resources.
+- [FMetalPooledBufferArgs Engine\Source\Runtime\Apple\MetalRHI\Private\MetalBuffer.h]() defines parameters to create MTLBuffer From Metal.
+- [FMetalBuffer FMetalTexture]() are Metal Resource wrapper to MTLBuffer and MTLTexture.
+- [FMetalCommandQueue Engine\Source\Runtime\Apple\MetalRHI\Private\MetalCommandQueue.h]() 
+  - It is not just a simple wrapper to MTLCommandQueue. It defines immediate and deferred submission mode.
+  - It provides feature level check method.
+  - It also APIs to do compatiblity between different Metal version.
 - MetalRHI maintains an MetalDeviceContext which is responsible for creation of cached Resources such a Buffer.
   - [FMetalContext Engine\Source\Runtime\Apple\MetalRHI\Private\MetalContext.h]()
     - It maintains information of Device Resources and act as an resource service provider.
-  - [FMetalDeviceContext Engine\Source\Runtime\Apple\MetalRHI\Private\MetalContext.h]()
-    - It based on FMetalContext, but can do more things at a big granularity.
+  - [FMetalDeviceContext : public FMetalContext]() for Resources creation and release by [FMetalResourceHeap 
+ Engine\Source\Runtime\Apple\MetalRHI\Private\MetalBuffer.h]().
 ### Shader Resource
 - [class TMetalBaseShader Engine\Source\Runtime\Apple\MetalRHI\Public\MetalResources.h]()
   - TMetalBaseShader is the base class for all other kinds of shader in Metal, it is templated.
