@@ -143,6 +143,14 @@
 # Present Rendering Result
 
 -->
+# D3D12 Notes
+## Work submission
+
+## Resources
+- Resources in D3D12 is grouped into 3 categories: committed, placed, reserved. I feel memory management in D3D12 is a little complicated.
+- committed resource has both VA and PA. It is the common one since DX9.
+- placed resource is a pointer to a certain region of a heap. Is it a GPU pointer or CPU pointer ?
+- reserved resource has its own unique GPU virtual address space. It is hard to understand.
 
 # Blogs for Other Graphic API
 - [directx-12 overview](https://blogs.msdn.microsoft.com/directx/2014/03/20/directx-12/)
