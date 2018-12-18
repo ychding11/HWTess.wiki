@@ -151,7 +151,7 @@
   - Command List type determines Command Queue Type.
 - Command Queue is an abstraction to GPU Engine and affects how engine scheduled. 
   - So Interface for synchronization such as Wait(), Signal() are all handled by Command Queue.
-  - Command Queue is responsible for Command List submission.
+- [Command Queue synchronization](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/user-mode-heap-synchronization).
 
 ### Command List
 - ID3D12CommandList is created by [CreateCommandList()](https://docs.microsoft.com/en-us/windows/desktop/api/D3D12/nf-d3d12-id3d12device-createcommandlist). 
@@ -160,7 +160,6 @@
   - ID3D12CommandAllocator 
     - The command allocator object corresponds to the underlying allocations in which GPU commands are stored. It is GP-Buffer in NV GPU.
     - [ID3D12CommandAllocator can be reused](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/nn-d3d12-id3d12commandallocator).
-
 
 ## Resources
 - Resources in D3D12 is grouped into 3 categories: committed, placed, reserved. I feel memory management in D3D12 is a little complicated.
