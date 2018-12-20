@@ -1,13 +1,44 @@
 <!--
 ## What did
-
-## What Planned In Next
+- Implement Command Context by Metal API.
+  - I suppose "Command Context" is something like a GP-Buffer containing "GPU commands" which would be submitted to GPU for executing. So It provides interface to pack GPU command and submit the packed command.
+  - It would contain a Command Buffer for storing and Command Encoder for packing.
+  - It has three kinds of Command Context: Render, Compute, Copy.
+  - The implementation is intuitive: add a C++ wrapper for raw Metal API.
+- Implement Device Context, which implement abstract interfaces of AVirtualDevice in OGS.
+  - Most interfaces implemented or partly implemented.
+  - Some interfaces are left empty for discussion
+    - Resource view related, Geometry Shader related
+    - RasterizerState, DepthStencilState, BlendState related
+    - Shader Objects Related
+- Considerations about Resource Copy.
+  - synchronize or asynchronize ? Command context just pack the copy command in buffer. We can do following:
+    - just pack it wait for a later time to submit with other packed commands.
+    - submit it immediately.
+    - submit it and wait for completion. I randomly choose this one in implementation.
+  - I give up the old way in D3D11 and D3D12, That is "map src and dst buffer, cpu copy, umap."
+    - I feel this use case is unreasonable.
+    - It is complicated.
+    - Only there is a real requirement, can we support cpu copy.
+    - In my implementation, Only GPU copy is supported.
+- Index buffer binding.
+  - There is no need to bind IB in Metal.
+  - I just record it in state of VD.
+  
+ 
+## What Planned
 - Add Parameter validation
 - Support Indexed Draw 
+- Implement Compute related API.
+  - It seems lack of Compute resource related API in OGS.
 - Add Texture copy
-  - It needs discussion 
+  - It needs discussion because Metal provides a small granularity in Texture copy.
+  - We can do much more than just copy two texture or parts of two texture.
 
 ## What in doubt
+- Resources copy between Texture and Buffer.
+  - Metal provides several API to do this.
+  - OGS VD abstract API support that ?
 - Shader Object is stored in render pipe state in Metal.
   - How to Clear.
   - Why must clear.
