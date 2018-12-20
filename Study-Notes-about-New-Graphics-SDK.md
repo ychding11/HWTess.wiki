@@ -1,6 +1,4 @@
-- waiting for update...
-
-<!--
+# Metal Notes
 - Metal explicitly divides GPU job into three categories: Render, Compute, Copy.
   -  It is more fit for Modern GPU arch.
 - How about state query of rendering and computing ?
@@ -142,7 +140,6 @@
 
 # Present Rendering Result
 
--->
 # D3D12 Notes
 ## Work submission
 ### Command Queue
