@@ -1,4 +1,8 @@
 <!--
+## What to do in next loop
+- Parameter validation
+- Indexed Draw 
+
 ## Problem List
 - ClearTexture
   - Clear Texture bound in state of VD.
@@ -8,6 +12,8 @@
   - OGS incurs one more viewport state change.
 - RasterizerState, DepthStencilState, BlendState
   - There is no such exact counterpart in Metal
+- SetTexture
+  - Set textures for a range of slot in Metal is not used.
 -->
 
 - [diaryofagraphicsprogrammer](https://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html)
