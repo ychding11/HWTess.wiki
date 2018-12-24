@@ -166,3 +166,6 @@
 
 # Blogs for Other Graphic API
 - [directx-12 overview](https://blogs.msdn.microsoft.com/directx/2014/03/20/directx-12/)
+- [root-signatures-dx12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/root-signatures)
+- [gpu-driven-rendering](http://on-demand.gputechconf.com/gtc/2016/presentation/s6138-christoph-kubisch-pierre-boudier-gpu-driven-rendering.pdf)
+- [commandlistapproaching-zerodriveroverhead](https://www.slideshare.net/tlorach/opengl-nvidia-commandlistapproaching-zerodriveroverhead)
