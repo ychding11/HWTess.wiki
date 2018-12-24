@@ -115,30 +115,29 @@
   - Command Buffer can encoded with different encoders serially, So a Command Buffer may contain render commands, compute command, blit command.
 ---
 
+
+
+## Render Pipeline State
+- MTLRenderPipelineDescriptor 
+  - It is used to create MTLRenderPipelineState object from device by calling *newRenderPipelineStateWithDescriptor*
+  - Vertex shader function and Fragment shader function.
+    - How about shader function for tessellation and geometry stage ?
+    - It is different from D3D11. 
+      - D3D11 first compiles source code into byte code, then generates shader objects from byte code.
+      - D3D11 binds different shader objects to Device Context at run time.
+  - vertex layout description, 
+  - rasterizer sample count
+  - color attachment description array, so multiple attachments are possible. 
+  - depth format are stencil format
+    - D3D11 use Resource View to set format.
+  - Tessellation related settings.
+  - MTLPipelineBufferDescriptorArray, what is this ?
 - **MTLDepthStencilDescriptor**
   - create **MTLDepthStencilState** object from device by newDepthStencilStateWithDescriptor
     - depthWriteEnabled
     - depthCompareFunction
-
-
-- MTLRenderPipelineDescriptor 
-  - render pipe states in Metal
-    - Vertex shader function and Fragment shader function.
-      - It is different from D3D11. 
-      - D3D11 first compiles source code into byte code, then generates different shader objects from byte code.
-      - D3D11 binds different shader objects to Device Context dynamically at run time.
-    - vertex layout description, 
-    - rasterizer sample count
-    - color attachment description array, so multiple attachments are possible. 
-    - depth format are stencil format
-      - D3D11 use Resource View to set format.
-    - Tessellation related settings.
-    - MTLPipelineBufferDescriptorArray, what is this ?
-    - How about shaders in tessellation and geometry stage ?
-  - It is used to create MTLRenderPipelineState object from device by calling *newRenderPipelineStateWithDescriptor*
-    - Is MTLRenderPipelineState to create a GPU representation from the description ? 
-
-# Present Rendering Result
+-  Why not included it in MTLRenderPipelineState ? 
+## Present Rendering Result in Metal
 
 # D3D12 Notes
 ## Work submission
