@@ -32,21 +32,22 @@
   - MTLHeap can improve memory efficiency.
   - MTLResourceOptions in Metal is like Memory Usage in D3D11
 
-- MTLTexture, storing formatted image data accessible to the GPU. Following is good comments in metal code.    
+## MTLTexture
+- storing formatted image data accessible to the GPU. Following is good comments in metal code.    
   > Each image in a texture is a 1D, 2D, 2DMultisample, or 3D image. The texture contains one or more images arranged in a mipmap stack. If there are multiple mipmap stacks, each one is referred to as a slice of the texture. 1D, 2D, 2DMultisample, and 3D textures have a single slice. In 1DArray and 2DArray textures, every slice is an array element. A Cube texture always has 6 slices, one for each face. In a CubeArray texture, each set of six slices is one element in the array.    
   - Create with a MTLTextureDescriptor. Create with new storage,
-  - MTLTexture has a MTLBuffer object inside. So we create a texture view for buffer.
-  - Support Buffer sharing across address space. Is this possible in D3D11 ?
+  - MTLTexture has a MTLBuffer object inside. We can create a texture view for buffer.
+  - Support Buffer sharing across address space. Is that possible in D3D11 D3D12 ?
   - Framebuffer only texture, Textures obtained from CAMetalDrawables.
   - Create new MTLTexture Object sharing storage with different pixel format.
   - MTLTextureUsage determines how the texture be used ? read in shader, write in shader, or as a render target.
   - Read and Write for MTLTexture from CPU , **are map and unmap operation need **? 
     - In Metal, Blit Command can do Texture Copy in GPU. In D3D11, It do this by a single API call.
     - In Metal, Create Texture from an Image on disk is done by MTKTextureLoader. So MTKTextureLoader will be included if other framework wants to integrate Metal ?
-  - **2DMultisample Texture, what's this in D3D11** ?
+  - 2DMultisample Texture, There are counterpart in D3D11. Is it required to resolve MSAA texture before copy it into non-MSAA texture in Metal ?  I found no such interface in Metal API.
   - IOSurface compatitable
 
-- Shader Program
+## Shader Program
   - Share the same definitions between Metal and Metal Shading Language.
   - How Metal Shading language are compiled and linked ? 
     - Metal provides no APIs to do this, instead, it depends on external tools to compile and archive them as a library.
