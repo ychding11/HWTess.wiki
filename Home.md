@@ -76,9 +76,6 @@ Welcome to the HWTess wiki!
   - For example Vertex shader, Domain Shader, Hull Shader, Geometry Shader, Compute Shader and Pixel shader. 
   - These are used by class [FD3D11DynamicRHI]().
   - I suppose every RHI shall have such a file to adapt to raw API.
-
-
-
 -->
 
 ### Add a GlobalShader into UE4 and use console variable to Control
@@ -99,3 +96,5 @@ Welcome to the HWTess wiki!
   - Resources can be accessed by Custom Node is limited.
 - [custom-shaders-tutorial](https://www.raywenderlich.com/57-unreal-engine-4-custom-shaders-tutorial)
 
+- (class FPooledDynamicMeshVertexBuffer : public FDynamicPrimitiveResource, public FRenderResource)[C:\Users\ding\Documents\github\UnrealEngine\Engine\Source\Runtime\Engine\Private\DynamicMeshBuilder.cpp]
+  - see how RHILockVertexBuffer() used
