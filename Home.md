@@ -98,3 +98,4 @@ Welcome to the HWTess wiki!
 
 - (class FPooledDynamicMeshVertexBuffer : public FDynamicPrimitiveResource, public FRenderResource)[C:\Users\ding\Documents\github\UnrealEngine\Engine\Source\Runtime\Engine\Private\DynamicMeshBuilder.cpp]
   - see how RHILockVertexBuffer() used
+- https://medium.com/@lordned/unreal-engine-4-rendering-part-4-the-deferred-shading-pipeline-389fc0175789
