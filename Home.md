@@ -99,3 +99,7 @@ Welcome to the HWTess wiki!
 - (class FPooledDynamicMeshVertexBuffer : public FDynamicPrimitiveResource, public FRenderResource)[C:\Users\ding\Documents\github\UnrealEngine\Engine\Source\Runtime\Engine\Private\DynamicMeshBuilder.cpp]
   - see how RHILockVertexBuffer() used
 - https://medium.com/@lordned/unreal-engine-4-rendering-part-4-the-deferred-shading-pipeline-389fc0175789
+- [Upgrade UE4 project file](https://forums.unrealengine.com/development-discussion/c-gameplay-programming/118722-c-4-16-transition-guide)
+- [Compute and Pixel shader demo in UE4](https://forums.unrealengine.com/development-discussion/c-gameplay-programming/29352-tutorial-pixel-and-compute-shaders-in-ue4)
+- [UE4ShaderPluginDemo](https://github.com/Temaran/UE4ShaderPluginDemo)
+- [ShadersPlus](https://github.com/GeorgeR/ShadersPlus)
