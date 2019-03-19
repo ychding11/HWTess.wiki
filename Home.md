@@ -2,7 +2,6 @@ Welcome to the HWTess wiki!
 
 ## UE4 Learning (This will be removed late)
 
-<!--
 # Integration of different Graphic API in UE4
 ## Threading in Rendering
 - Some Graphic Resources are created in Main Thread, but other resources in Rendering Thread.
@@ -76,7 +75,6 @@ Welcome to the HWTess wiki!
   - For example Vertex shader, Domain Shader, Hull Shader, Geometry Shader, Compute Shader and Pixel shader. 
   - These are used by class [FD3D11DynamicRHI]().
   - I suppose every RHI shall have such a file to adapt to raw API.
--->
 
 ### Add a GlobalShader into UE4 and use console variable to Control
 - File to edit [Engine\Source\Runtime\Renderer\Private\DeferredShadingRenderer.cpp]()
